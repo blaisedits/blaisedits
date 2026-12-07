@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blaise Edits — Portfolio</title>
 <meta name="description" content="Mbachu Blaise (Blaise Edits): graphic and UI/UX designer in Abuja, Nigeria. Branding, websites, apps and social media design.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -30,12 +34,12 @@ h2{font-size:clamp(28px,4vw,44px);line-height:1.05}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1240px;margin:0 auto;padding:0 max(4vw,18px);height:calc(64px + env(safe-area-inset-top));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
 .logo{display:flex;align-items:center;padding:6px 0}
 .logo img{height:34px;width:auto}
 nav{display:flex;gap:clamp(12px,2.6vw,32px)}
-nav a{font-weight:700;font-size:14px;text-decoration:none;color:var(--mute);padding:12px 0}
+nav a{font-weight:700;font-size:14px;text-decoration:none;color:var(--mute);padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{color:var(--ink)}
 
 /* hero */
@@ -177,6 +181,84 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 }
 @media(max-width:460px){.bento{grid-template-columns:1fr;grid-auto-rows:62vw}.bento a:nth-child(1){grid-column:span 1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* cross-browser and mobile hardening */
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font-family:inherit}
+header{padding-top:env(safe-area-inset-top)}
+.bar{height:calc(64px + env(safe-area-inset-top));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+@supports not (overflow:clip){body{overflow-x:hidden}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{background:#000}}
+@media(max-width:760px){
+  html{scroll-padding-top:62px}
+  .bar{height:58px;gap:10px}
+  .logo img{height:29px;width:auto}
+  nav{gap:13px}
+  nav a{min-height:44px;display:inline-flex;align-items:center;font-size:12px}
+  .hero{min-height:auto;padding-top:48px}
+  .hero h1{font-size:clamp(34px,9.8vw,52px);line-height:1.02;margin:16px 0 32px}
+  .hgrid{gap:34px}
+  .spec div{grid-template-columns:6.5em minmax(0,1fr)}
+  .acts{gap:8px}
+  .btn{min-height:44px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 8px;margin-right:-18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .top{align-items:flex-start}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stats div{padding:12px 8px}
+  .contact .big{font-size:clamp(40px,13vw,68px)}
+}
+@media(max-width:460px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .bar{padding-left:14px;padding-right:14px}
+  nav{gap:10px}
+  nav a:nth-child(2){display:none}
+  .hero h1{font-size:clamp(31px,10.5vw,44px)}
+  .hero .lbl{display:block;font-size:11px}
+  .hgrid p{font-size:14px}
+  .acts .btn{justify-content:center}
+  .hero .acts .btn{flex:1 1 128px}
+  .spec div{grid-template-columns:5.8em minmax(0,1fr);gap:8px;padding:11px 0}
+  .spec dt,.spec dd{font-size:12px}
+  .tools{gap:6px}
+  .tools li{font-size:12px;padding:5px 8px 5px 6px}
+  .top h2{font-size:30px}
+  .top>.btn{min-height:40px;font-size:12px}
+  .bento{grid-auto-rows:64vw}
+  .bento b{font-size:14px}
+  .bento small{font-size:11px}
+  .ix{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;padding:10px 0}
+  .ix img{width:48px;height:40px}
+  .ix b{font-size:13px}
+  .ix span{max-width:82px;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+  .gh h3{font-size:16px}
+  .job{gap:5px;padding:16px 0}
+  .job b,.job span,.job p{font-size:13px}
+  .more summary{font-size:14px}
+  .about .big{font-size:20px}
+  .stats b{font-size:22px}
+  .stats span{font-size:10px}
+  .contact{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+  .contact .acts .btn{width:100%;flex:none}
+  footer{font-size:11px}
+}
+@media(max-width:360px){
+  nav a:nth-child(3){display:none}
+  nav{gap:8px}
+  .hero h1{font-size:32px}
+  .spec div{grid-template-columns:5.2em minmax(0,1fr)}
+  .stats b{font-size:19px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .hero{padding-top:32px;padding-bottom:32px}
+  .hero h1{margin-bottom:24px}
+}
+@media(pointer:coarse){
+  .bento a:hover img,.set img:hover{filter:grayscale(1);opacity:.62;transform:none}
+}
 </style>
 </head>
 <body>
@@ -348,10 +430,10 @@ const order=[0,3,1,16,13,2,26,4,11,5,19,9,14,27,6,29,33,10,17,20,7,30,21,24,8,15
 const rows=[0,1,2,3,4].map(r=>order.filter((_,i)=>i%5===r).map(i=>P[i]));
 document.getElementById('hbg').innerHTML=rows.map(list=>{const h=list.map(p=>`<img src="${thumb(p)}" alt="" decoding="async">`).join('');return `<div class="hrow">${h+h+h+h}</div>`}).join('');
 
-// bento: Studio55, Zarapay, Amour Artelia, Recadd, Michael & Ifeoma, NowForm
+/* bento: Studio55, Zarapay, Amour Artelia, Recadd, Michael & Ifeoma, NowForm */
 document.getElementById('bento').innerHTML=[0,1,2,3,11,16].map(i=>{const p=P[i],[a,b]=parts(p);return `<a href="${href(p)}" target="_blank" rel="noopener"><img src="${src(p)}" alt="${esc(p[0])}" loading="lazy" decoding="async"><span class="cap"><span><b>${esc(a)}</b><small>${esc(b)}</small></span><i>↗</i></span></a>`}).join('');
 
-// index with filter and preview
+/* index with filter and preview */
 const chips=document.getElementById('chips'),list=document.getElementById('list'),count=document.getElementById('count');
 const pimg=document.getElementById('pimg'),pname=document.getElementById('pname'),pcat=document.getElementById('pcat');
 let cur='all';
