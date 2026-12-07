@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blaise Edits — Portfolio</title>
+<meta name="description" content="Mbachu Blaise (Blaise Edits): graphic and UI/UX designer in Abuja, Nigeria. Branding, websites, apps and social media design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: blunt, confident, studio-like. The mark and the work, no small talk.
+   IDEA: a designer's spec sheet and contact sheet. The logo is the poster, the work is indexed like a print catalogue.
+   PICTURE: the BLAISE EDITS logo across the first screen, then a bento grid of real covers and a live-preview project index.
+   COLOUR and TYPE: pure black, off-white ink, graphite panels, one vermilion signal; Space Mono, bold italic for display.
+   LAYOUT: logo hero with spec sheet, bento, filterable index with sticky preview, history table, about, giant contact line. */
+:root{color-scheme:dark;--bg:#000;--ink:#f2f2f4;--mute:#8b8d95;--soft:#16161b;--line:#26262d;--card:#0b0b0e;--acc:#ff5533}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Space Mono",ui-monospace,monospace;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(64px,9vw,128px) 0}
+h1,h2,h3,.big{font-weight:700;font-style:italic;letter-spacing:-.03em;margin:0}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.05}
+.lbl{color:var(--mute);font-size:13px}
+.lbl::before{content:"";display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:10px;vertical-align:1px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.logo{display:flex;align-items:center;padding:6px 0}
+.logo img{height:34px;width:auto}
+nav{display:flex;gap:clamp(12px,2.6vw,32px)}
+nav a{font-weight:700;font-size:14px;text-decoration:none;color:var(--mute);padding:12px 0}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(48px,8vw,112px) 0 clamp(48px,7vw,96px);border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-25% -15% 0;z-index:-2;filter:blur(30px);background:radial-gradient(50% 55% at 82% 12%,rgba(70,110,255,.38),transparent 70%),radial-gradient(42% 50% at 12% 0%,rgba(0,190,210,.24),transparent 70%),radial-gradient(48% 48% at 58% 58%,rgba(130,90,255,.20),transparent 72%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 40%,#000 100%)}
+/* hero background: faded covers drifting behind the text */
+.hbg{position:absolute;inset:-12% -8%;z-index:-3;display:flex;flex-direction:column;justify-content:center;gap:16px;transform:rotate(-7deg);opacity:.42;pointer-events:none}
+.hrow{display:flex;width:max-content;animation:hs 120s linear infinite}
+.hrow:nth-child(even){animation-direction:reverse;animation-duration:140s}
+.hrow img{width:clamp(170px,17vw,250px);aspect-ratio:1.28;object-fit:cover;border-radius:10px;margin-right:16px;flex:none;background:var(--card)}
+@keyframes hs{to{transform:translateX(-50%)}}
+.hero .hgrid p,.hero .spec dt,.hero .lbl{color:#b3b5bc}
+@media(max-width:760px){.hbg{opacity:.3}.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.5) 60%,#000 100%)}}
+@media(prefers-reduced-motion:reduce){.hrow{animation:none}}
+.hero h1{font-size:clamp(30px,5.2vw,68px);line-height:1.08;max-width:1100px;margin:18px 0 clamp(32px,5vw,56px);text-wrap:balance}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.hero h1 em{color:var(--acc);font-style:italic}
+.hgrid p{color:var(--mute);margin:0 0 26px;max-width:560px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;text-decoration:none;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri:hover{background:var(--acc);border-color:var(--acc);color:#000}
+.btn svg{width:16px;height:16px;flex:none}
+.spec{margin:0;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--mute);font-size:13px}
+.spec dd{margin:0;font-weight:700}
+.tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tools li{display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 7px;border:1px solid var(--line);background:var(--soft);font-size:13px}
+.tools svg{width:20px;height:20px;flex:none}
+.tools svg[viewBox="0 0 38 57"]{width:14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd47a;margin-right:8px;box-shadow:0 0 0 4px rgba(47,212,122,.18)}
+
+/* bento */
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.top h2{margin-top:10px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(180px,20vw,260px);gap:12px}
+.bento a{position:relative;overflow:hidden;background:var(--card);text-decoration:none;border:1px solid var(--line)}
+.bento a:nth-child(1){grid-column:span 2;grid-row:span 2}
+.bento a:nth-child(4),.bento a:nth-child(5),.bento a:nth-child(6){grid-column:span 2}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.bento a:hover img{transform:scale(1.04)}
+.bento .cap{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88));display:flex;justify-content:space-between;gap:12px;align-items:end}
+.bento b{font-style:italic;font-size:16px;line-height:1.25}
+.bento small{display:block;color:#c2c3c9;font-size:12px}
+.bento i{font-style:normal;color:var(--acc);font-weight:700;flex:none}
+
+/* index */
+#index{border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{min-height:42px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px/1 "Space Mono",monospace;cursor:pointer}
+.chip small{color:var(--mute);margin-left:6px;font-weight:400}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:#555}
+.ixw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.grp{margin-bottom:36px}
+.gh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.gh h3{font-size:19px}
+.gh span{color:var(--mute);font-size:12px;text-align:right}
+.ix{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,color .25s}
+.ix img{display:none}
+.ix b{font-weight:700}
+.ix span{color:var(--mute);font-size:12px;white-space:nowrap}
+.ix:hover,.ix.on{padding-left:12px;color:var(--acc)}
+.prev{position:sticky;top:88px;border:1px solid var(--line);background:var(--card)}
+.prev .im{aspect-ratio:1.28;overflow:hidden}
+.prev img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.prev p{margin:0;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;font-size:13px;border-top:1px solid var(--line)}
+.prev p span{color:var(--mute)}
+
+/* history */
+.hist{border-top:1px solid var(--ink);margin-top:28px}
+.job{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.6fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.job b{font-style:italic}
+.job span{color:var(--mute)}
+.job p{margin:0;color:var(--mute);font-size:14px}
+.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);font-weight:700;font-style:italic}
+.more summary::-webkit-details-marker{display:none}
+.more summary em{color:var(--mute);font-style:normal;font-weight:400;font-size:13px}
+.more summary i{margin-left:auto;font-style:normal;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;transition:transform .3s,border-color .2s}
+.more summary:hover i{border-color:var(--ink)}
+.more summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.more[open] summary i{transform:rotate(180deg)}
+.more summary .c,.more[open] summary .o,.more[open] summary em{display:none}.more[open] summary .c{display:inline}
+@media (prefers-reduced-motion:reduce){.more summary i{transition:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+#about{border-top:1px solid var(--line)}
+.about .big{color:var(--ink);font-size:clamp(20px,2.4vw,28px);line-height:1.35;margin:18px 0 22px}
+.about p{color:var(--mute);margin:0 0 16px}
+.side h3{font-size:13px;font-style:normal;color:var(--mute);font-weight:400;margin:0 0 12px;letter-spacing:0}
+.tags{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{border:1px solid var(--line);padding:6px 12px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.stats div{padding:16px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:clamp(22px,2.6vw,30px);font-style:italic;line-height:1.1}
+.stats span{font-size:12px;color:var(--mute)}
+
+/* contact */
+.contact{border-top:1px solid var(--line);padding-bottom:40px}
+.contact .big{color:var(--ink);font-size:clamp(34px,6.4vw,92px);line-height:.95;margin:20px 0 32px}
+.contact .big span{color:var(--acc)}
+.contact p{color:var(--mute);max-width:520px;margin:0 0 26px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-top:64px;padding-top:22px;color:var(--mute);font-size:13px}
+
+
+/* brands strip */
+.brands{padding:clamp(36px,5vw,60px) 0;border-bottom:1px solid var(--line)}
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:clamp(24px,3.5vw,40px)}
+.bhead h2{font-size:clamp(20px,2.2vw,26px)}
+.bhead p{margin:0;color:var(--mute);font-size:13px}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:mq 55s linear infinite}
+.set{display:flex;align-items:center;flex:none}
+.set img{height:var(--h);width:auto;max-width:none;flex:none;margin-right:clamp(48px,6vw,88px);filter:grayscale(1);opacity:.62;transition:filter .3s,opacity .3s}
+.set img:hover{filter:none;opacity:1}
+.marq:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:600px){.set img{height:calc(var(--h)*.72);margin-right:40px}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.marq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+@media(max-width:900px){
+  .ixw{grid-template-columns:1fr}
+  .prev{display:none}
+  .ix{grid-template-columns:56px minmax(0,1fr) auto}
+  .ix img{display:block;width:56px;height:44px;object-fit:cover;background:var(--card)}
+  .ix:hover,.ix.on{padding-left:0}
+}
+@media(max-width:760px){
+  .hgrid,.about{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44vw}
+  .bento a:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .bento a:nth-child(1){grid-column:span 2;grid-row:span 1}
+  .job{grid-template-columns:1fr}
+  nav a:nth-child(2){display:none}
+}
+@media(max-width:460px){.bento{grid-template-columns:1fr;grid-auto-rows:62vw}.bento a:nth-child(1){grid-column:span 1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#top" aria-label="Blaise Edits, home"><img src="img/logo.png" alt="Blaise Edits" width="60" height="34"></a>
+  <nav><a href="#work">Work</a><a href="#index">Index</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="wrap">
+  <span class="lbl">Mbachu Blaise · Graphic &amp; UI/UX designer</span>
+  <h1>I design identities and interfaces with clarity, character and <em>intent</em>.</h1>
+  <div class="hgrid">
+    <div>
+      <p>For 8 years I’ve crafted identities, interfaces and social media systems for startups and established brands, design built on strategy, made to connect with the people it’s for.</p>
+      <div class="acts">
+        <a class="btn pri" href="#work">See the work ↓</a>
+        <a class="btn" href="https://drive.google.com/file/d/1q84fQUBw1MyBPhdYujvTiDw6vv_ebSOb/view?usp=share_link" target="_blank" rel="noopener">Resume</a>
+        <a class="btn" href="https://www.behance.net/blaisedits" target="_blank" rel="noopener">Behance</a>
+        <a class="btn" href="https://linkedin.com/in/blaise-mbachu-749295223" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://instagram.com/blaise_edits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      </div>
+    </div>
+    <dl class="spec">
+      <div><dt>Status</dt><dd><span class="dot"></span>Open to freelance &amp; full-time</dd></div>
+      <div><dt>Based</dt><dd>Abuja, Nigeria</dd></div>
+      <div><dt>Experience</dt><dd>8 years</dd></div>
+      <div><dt>Disciplines</dt><dd>Branding · Web UI · App UI</dd></div>
+      <div><dt>Tools</dt><dd><ul class="tools"><li><svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>Figma</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#31A8FF"/><path fill="#001E36" d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg>Photoshop</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#FF9A00"/><path fill="#330000" d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg>Illustrator</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#9999FF"/><path fill="#00005B" d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg>After Effects</li><li><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#fff" d="M512 138.4V58.5l-96 50.4v-3c0-31.8-22.8-51-55.8-51H55.8C21 54.9 0 74.1 0 106v80.4L134.4 256L0 326.2v80.4C0 437.8 21 457 55.8 457h304.3c33 0 55.8-19.2 55.8-50.4v-4.2l96 51v-81L288.7 256zM211.3 295.6l165.1 86.5H45.6zM375.2 130l-163.9 85.8L45.6 130z"/></svg>CapCut</li></ul></dd></div>
+    </dl>
+  </div>
+</div></section>
+
+
+<section class="brands" aria-labelledby="brands-h">
+  <div class="wrap bhead"><h2 id="brands-h">Trusted by brands</h2></div>
+  <div class="marq"><div class="track"><div class="set"><img src="img/brands/b1.svg" alt="Nesgas" style="--h:39px" decoding="async"><img src="img/brands/b2.png" alt="California Fitness" style="--h:34px" decoding="async"><img src="img/brands/b3.png" alt="Cheesybite Pizza" style="--h:54px" decoding="async"><img src="img/brands/b4.png" alt="Dulces" style="--h:47px" decoding="async"><img src="img/brands/b5.png" alt="Hands &amp; Hues" style="--h:40px" decoding="async"><img src="img/brands/b6.png" alt="Manuel Enterprises" style="--h:48px" decoding="async"><img src="img/brands/b7.png" alt="Windek Group" style="--h:62px" decoding="async"><img src="img/brands/b8.png" alt="GAS360" style="--h:37px" decoding="async"><img src="img/brands/b9.png" alt="Kiakiagas" style="--h:28px" decoding="async"><img src="img/brands/b10.png" alt="Windek Fisheries Limited" style="--h:44px" decoding="async"><img src="img/brands/b11.png" alt="ZaraPay" style="--h:64px" decoding="async"><img src="img/brands/b12.png" alt="Kalabah" style="--h:32px" decoding="async"><img src="img/brands/b13.png" alt="VisCorner" style="--h:34px" decoding="async"><img src="img/brands/b14.png" alt="Recadd" style="--h:41px" decoding="async"></div><div class="set" aria-hidden="true"><img src="img/brands/b1.svg" alt="" style="--h:39px" decoding="async"><img src="img/brands/b2.png" alt="" style="--h:34px" decoding="async"><img src="img/brands/b3.png" alt="" style="--h:54px" decoding="async"><img src="img/brands/b4.png" alt="" style="--h:47px" decoding="async"><img src="img/brands/b5.png" alt="" style="--h:40px" decoding="async"><img src="img/brands/b6.png" alt="" style="--h:48px" decoding="async"><img src="img/brands/b7.png" alt="" style="--h:62px" decoding="async"><img src="img/brands/b8.png" alt="" style="--h:37px" decoding="async"><img src="img/brands/b9.png" alt="" style="--h:28px" decoding="async"><img src="img/brands/b10.png" alt="" style="--h:44px" decoding="async"><img src="img/brands/b11.png" alt="" style="--h:64px" decoding="async"><img src="img/brands/b12.png" alt="" style="--h:32px" decoding="async"><img src="img/brands/b13.png" alt="" style="--h:34px" decoding="async"><img src="img/brands/b14.png" alt="" style="--h:41px" decoding="async"></div></div></div>
+</section>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="top"><div><span class="lbl">Selected work</span><h2>Recent projects.</h2></div><a class="btn" href="#index">Full index ↓</a></div>
+  <div class="bento" id="bento"></div>
+</div></section>
+
+<section class="band" id="index"><div class="wrap">
+  <div class="top"><div><span class="lbl">Index</span><h2>Every project, by discipline.</h2></div><span class="lbl" id="count" style="padding-bottom:6px"></span></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+  <div class="ixw">
+    <div id="list"></div>
+    <aside class="prev" aria-hidden="true"><div class="im"><img id="pimg" alt=""></div><p><b id="pname"></b><span id="pcat"></span></p></aside>
+  </div>
+</div></section>
+
+<section class="band" id="history" style="padding-top:0"><div class="wrap">
+  <div class="top"><div><span class="lbl">Experience</span><h2>Work history.</h2></div><a class="btn" href="https://drive.google.com/file/d/1q84fQUBw1MyBPhdYujvTiDw6vv_ebSOb/view?usp=share_link" target="_blank" rel="noopener">Full resume ↗</a></div>
+  <div class="hist">
+    <div class="job"><b>Graphic Designer / Digital Communicator</b><span>GAS360 · 2025–now</span><p>Investment decks, social content, event print, packaging and marketing assets; brand consistency across all of it.</p></div>
+    <div class="job"><b>Graphic Designer / Digital Communicator</b><span>Windek Group · 2025–now</span><p>Investment decks, company profiles, social content, event print and packaging, plus print coordination.</p></div>
+    <div class="job"><b>Graphic Designer</b><span>Clergy Construction · 2022–now</span><p>Marketing graphics and campaign visuals for construction and real estate, with branded templates.</p></div>
+    <div class="job"><b>Graphic Designer</b><span>Manuel Enterprises · 2021–now</span><p>Social visuals for study-abroad campaigns, a youthful brand identity and reusable templates.</p></div>
+    <div class="job"><b>Graphic Designer</b><span>Kalabah, UK · 2025–2026</span><p>Logo and visual identity system for a B2B brand; social, email and ad graphics.</p></div>
+    <details class="more">
+      <summary><span class="o">View all experience</span><span class="c">Show less</span><em>8 more</em><i aria-hidden="true">↓</i></summary>
+      <div class="job"><b>Graphic Designer</b><span>McGrocer, UK · 2025–2026</span><p>Promotional graphics, web banners, social visuals and branded templates.</p></div>
+      <div class="job"><b>Graphic Designer</b><span>Dafan Study Link · 2025</span><p>Social media branding and campaign visuals for the study-abroad agency.</p></div>
+      <div class="job"><b>Graphic Designer</b><span>Metromellow · 2025</span><p>Marketing graphics for a home services platform.</p></div>
+      <div class="job"><b>Web UI Designer</b><span>VisCorner · 2025</span><p>Visual identity, design system, responsive UI and component library.</p></div>
+      <div class="job"><b>Creative Director / Graphic Designer</b><span>QwikChow · 2024–now</span><p>Led creative direction, designing both the logo and the app UI.</p></div>
+      <div class="job"><b>Graphic Designer</b><span>Sporos Energy · 2024</span><p>Marketing graphics for solar products.</p></div>
+      <div class="job"><b>Graphic Designer</b><span>Inside9jeria TV · 2020–2021</span><p>Social visuals, visual identity and templates for lifestyle content.</p></div>
+      <div class="job"><b>Graphic Designer</b><span>Rtech</span><p>Graphic design.</p></div>
+    </details>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <span class="lbl">About</span>
+    <p class="big">I’m a creative designer with 8 years of hands-on experience crafting impactful visuals across branding, UI/UX and digital design.</p>
+    <p>With a strong focus on strategy-driven creativity, I’ve helped startups and established brands grow their visual presence, connect with their audience and deliver seamless digital experiences, from logos and identity systems to websites, apps and social media.</p>
+    <p>I work from Abuja, Nigeria, with clients everywhere.</p>
+  </div>
+  <div class="side">
+    <h3>What I do</h3>
+    <ul class="tags"><li>Brand identity &amp; logos</li><li>Website UI</li><li>App UI</li><li>Social media branding</li><li>Print &amp; brochures</li><li>Event branding</li><li>Product packaging</li><li>Pitch decks</li><li>Company profiles</li><li>Photo manipulation</li></ul>
+    <h3>On Behance</h3>
+    <div class="stats"><div><b>48</b><span>projects</span></div><div><b>2.1k</b><span>views</span></div><div><b>116</b><span>appreciations</span></div></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <span class="lbl">Contact</span>
+  <p class="big">Got a project?<br><span>Let’s talk.</span></p>
+  <p>Brand, website or app that needs design? I’m open to freelance projects and full-time roles.</p>
+  <div class="acts">
+    <a class="btn pri" href="https://wa.me/message/5TRVVML3NIVYH1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Chat on WhatsApp</a>
+  </div>
+  <footer><span>© 2026 Mbachu Blaise · Blaise Edits</span><a href="#top">Back to top ↑</a></footer>
+</div></section>
+</main>
+
+<script>
+{
+// Always open at the top: drop any #section left in the address, and scroll in-page links without adding one
+try{history.scrollRestoration='manual'}catch(e){}
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id?document.getElementById(id):null;e.preventDefault();if(t&&id!=='top')t.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'})});
+const CDN='img/';
+const G='https://www.behance.net/gallery/';
+const P=[
+['Studio55 — Website UI','227963553/Studio55-Website-UI','7e5ab7227963553.Y3JvcCwxNjE2LDEyNjQsMCww.png','web'],
+['Zarapay — App UI','259268949/Zarapay-App-UI','4b59f8259268949.Y3JvcCwyNDAyLDE4NzksNDcsMA.jpg','app'],
+['Amour Artelia — Website UI','226654457/Amour-Artelia-Website-UI','93a37e226654457.Y3JvcCwxNjE2LDEyNjQsMCww.png','web'],
+['Recadd — Logo Design','230092539/Recadd-Logo-Design','96f4ba230092539.687054482dfc2.jpg','logo'],
+['Mictech Gadgets — Social Media Branding','229100771/Mictech-Gadgets-Social-Media-Branding','4e5541229100771.Y3JvcCwzODM1LDMwMDAsMzMyLDA.jpg','social'],
+['TapNPay — Logo Design','230605927/TapNPay-Logo-Design','54bb1f230605927.Y3JvcCwxMDczLDg0MCwxNjIsMA.jpg','logo'],
+['DAFAN Study Link — Social Media Branding','229099265/DAFAN-Study-Link-Social-Media-Branding','a2e406229099265.Y3JvcCw0NTAwLDM1MTksMCwxNDQ.jpg','social'],
+['Cheesy Bites — Social Media Branding','229100249/Cheesy-Bites-Social-Media-Branding','b40df0229100249.Y3JvcCwzODM1LDMwMDAsMzMyLDA.jpg','social'],
+['Manuel Enterprise — Social Media Branding','229099715/Manuel-Enterprise-Social-Media-Branding','ec2d23229099715.Y3JvcCw0NTAwLDM1MTksMCwxNDQ.jpg','social'],
+['Kalabah — Social Media Branding','256985761/Kalabah-Social-Media-Branding','a6c817256985761.Y3JvcCw0NTAwLDM1MTksMCw0NA.jpg','social'],
+['App Store Screens Design','251443021/App-Store-Screens-Design','67a79c251443021.Y3JvcCwyNDAyLDE4NzksNDcsMA.jpg','app'],
+['Michael & Ifeoma — Wedding Website','251366455/Michael-Ifeoma-Wedding-Website','5bdd6d251366455.Y3JvcCwxNjE2LDEyNjQsMCww.png','web'],
+['Web 3 Visual Content Design','247932093/Web-3-Visual-Content-Design-Portfolio','6b3bd7247932093.Y3JvcCwxMTM4LDg5MCwwLDUwMQ.jpg','social'],
+['T-Luxe Time — Logo Design','247931463/T-Luxe-Time-Logo-Design','a25ead247931463.Y3JvcCwxOTE3LDE1MDAsMjg5LDA.jpg','logo'],
+['VisCorner — Logo Design','231670815/VisCorner-Logo-Design','028e29231670815.Y3JvcCwxMDczLDg0MCwxNjIsMA.jpg','logo'],
+['Event Branding','247929269/Event-Branding','986869247929269.Y3JvcCw0NTAwLDM1MTksMCw0NA.jpg','print'],
+['NowForm — Website UI','234266205/NowForm-Website-UI','0001eb234266205.Y3JvcCwyNDAyLDE4NzksNDcsMA.jpg','web'],
+['ZaraPay — Social Media Branding','235674011/ZaraPay-Social-Media-Branding','a2640a235674011.Y3JvcCw0NTAwLDM1MTksMCw0NA.jpg','social'],
+['Clergy Construction — Social Media Branding','235672721/Clergy-Construction-Limited-Social-Media-Branding','c6d597235672721.Y3JvcCw0NTAwLDM1MTksMCw0NA.jpg','social'],
+['VisCorner — Website UI','229164655/VisCorner-Website-UI','dc07c7229164655.Y3JvcCwyNDAyLDE4NzksNDcsMA.jpg','web'],
+['MyPrompt Hub — Social Media Branding','231671291/MyPrompt-Hub-Social-Media-Branding','a40940231671291.Y3JvcCwzODM1LDMwMDAsMzMyLDA.jpg','social'],
+['Sporos Energy — Social Media Branding','231671187/Sporos-Energy-Social-Media-Branding','5f30ba231671187.Y3JvcCwzODM1LDMwMDAsMzMyLDA.jpg','social'],
+['Greencal Foundation — Social Media Branding','231670971/Greencal-Foundation-Social-Media-Branding','a76b37231670971.Y3JvcCwzODM1LDMwMDAsMzMyLDA.jpg','social'],
+['ToOctopus Holdings — Social Media Branding','231670647/ToOctopus-Holdings-Social-Media-Branding','b4a1eb231670647.Y3JvcCwxNDAwLDEwOTUsMCw0NQ.jpg','social'],
+['My Prompt Hub — Logo Design','229765179/My-Prompt-Hub-Logo-Design','6965c8229765179.Y3JvcCwxOTE3LDE1MDAsMjg5LDA.jpg','logo'],
+['Action Against Hunger — Brochure','229324633/Action-Against-Hunger-Brochure','a56da0229324633.Y3JvcCw3OTEsNjE4LDMwMywyMTU.jpg','print'],
+['Tribu Hotel — Website UI','218746689/Tribu-Hotel-Website-UI','b422df218746689.Y3JvcCwxNjE2LDEyNjQsMCww.png','web'],
+['FUNCT Meme Coin — Website UI','218767663/FUNCT-MEME-COIN-Website-UI','a586c8218767663.67dff3e0097a8.jpg','web'],
+['Mango Testnet — Website UI','216986247/Mango-Testnet-Website-UI','984a38216986247.Y3JvcCwyNDAyLDE4NzksNDcsMA.jpg','web'],
+['Greencal Foundation — Website UI','214740549/Greencal-Foundation-Website-UI','d4ca2a214740549.Y3JvcCwxNjE2LDEyNjQsMCww.png','web'],
+['Cheesybites — Website UI','214904847/Cheesybites-Website-UI','442382214904847.Y3JvcCwyNDAyLDE4NzksNDcsMA.jpg','web'],
+['Qwik Chow — App UI','196320229/Qwik-Chow-UI','b183c3196320229.661e3647bb7de.jpg','app'],
+['Kora Injury Center — Logo Design','228669361/Kora-Injury-Center-Logo-Design','668e81228669361.Y3JvcCwxOTE3LDE1MDAsMjg5LDA.jpg','logo'],
+['Amour Artelia — Logo Design','226061319/Amour-Artelia-Logo-Design','1a7ee9226061319.6827a47f929c5.jpg','logo'],
+['Qwik Chow — Logo Design','191232079/Qwik-Chow-Logo-Design','c3cd81191232079.65c7d56a87bc2.jpg','logo'],
+['EERC — Logo Design','189559961/EERC-Logo-Design','0c5537189559961.65ad84f04db3b.jpg','logo'],
+['Ì Y É — Logo Design','184983775/Logo-Design-I-Y-E','3c7d37184983775.655c022e5f508.jpg','logo'],
+['Kitchen Experience — Logo Design','166073725/Kitchen-Experience-Logo-Design','0a3e68166073725.6412016eacb8d.jpg','logo'],
+['G Addict — Logo Design','165865047/G-Addict-Logo-Design','6ce8f9165865047.640f13b81d564.jpg','logo'],
+['California Fitness — Logo Design','163256389/California-Fitness-Logo-Design','659799163256389.63e2d59372195.jpg','logo'],
+['Raging Bull Academy — Logo Design','162556117/Raging-Bull-Academy-Logo-Design','eda120162556117.63d7e7e4c2092.jpg','logo'],
+['M&B Solicitors — Logo Design','160211855/M-B-Solicitors-Logo-Design','01b758160211855.63af3f719607f.jpg','logo'],
+['Xedo Medica — Logo Design','155133075/Xedo-Medica-Logo-Design','2bc4c9155133075.Y3JvcCwxMDczLDg0MCwxNjIsMA.jpg','logo'],
+['F3yisola — Logo Design','159785419/F3yisola-Logo-Design','87de2e159785419.63a58e620e080.jpg','logo'],
+['Gamers Lounge — Logo Design','155436811/Gamers-Lounge-Logo-Design','a1bb0e155436811.Y3JvcCwxOTE3LDE1MDAsMjg5LDA.jpg','logo'],
+['Divas Hairstylz — Logo Design','154560595/Divas-Hairstylz-Logo-Design','5448f4154560595.Y3JvcCwxOTE3LDE1MDAsMjg5LDA.jpg','logo'],
+['Khosie Eats — Logo Design','154560001/Khosie-Eats-Logo-Design','f6cb51154560001.Y3JvcCwxMDczLDg0MCwxNjIsMA.jpg','logo'],
+['Muna Nails — Logo Design','152097259/Muna-Nails-Logo-Design','dc1e20152097259.Y3JvcCwxMDczLDg0MCwxNjIsMA.jpg','logo']
+];
+const CAT={all:'All',web:'Website UI',app:'App UI',logo:'Logo design',social:'Social media',print:'Print & events'};
+const NOTE={web:'Landing pages, business and Web3 sites',app:'Mobile app interfaces and store screens',logo:'Logos and brand marks',social:'Social media branding and content',print:'Brochures and event branding'};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const src=p=>CDN+p[2], href=p=>G+p[1];
+const parts=p=>{const [a,b]=p[0].split(' — ');return [a,b||CAT[p[3]]]};
+
+// hero background: 5 rows of small cover thumbnails, each row doubled for a seamless loop
+const thumb=p=>'img/thumbs/'+p[2].replace(/\.(png|jpg)$/,'.jpg');
+const order=[0,3,1,16,13,2,26,4,11,5,19,9,14,27,6,29,33,10,17,20,7,30,21,24,8,15,28,22,12,31];
+const rows=[0,1,2,3,4].map(r=>order.filter((_,i)=>i%5===r).map(i=>P[i]));
+document.getElementById('hbg').innerHTML=rows.map(list=>{const h=list.map(p=>`<img src="${thumb(p)}" alt="" decoding="async">`).join('');return `<div class="hrow">${h+h+h+h}</div>`}).join('');
+
+// bento: Studio55, Zarapay, Amour Artelia, Recadd, Michael & Ifeoma, NowForm
+document.getElementById('bento').innerHTML=[0,1,2,3,11,16].map(i=>{const p=P[i],[a,b]=parts(p);return `<a href="${href(p)}" target="_blank" rel="noopener"><img src="${src(p)}" alt="${esc(p[0])}" loading="lazy" decoding="async"><span class="cap"><span><b>${esc(a)}</b><small>${esc(b)}</small></span><i>↗</i></span></a>`}).join('');
+
+// index with filter and preview
+const chips=document.getElementById('chips'),list=document.getElementById('list'),count=document.getElementById('count');
+const pimg=document.getElementById('pimg'),pname=document.getElementById('pname'),pcat=document.getElementById('pcat');
+let cur='all';
+try{const s=sessionStorage.getItem('bl-f');if(s&&CAT[s])cur=s}catch(e){}
+const show=i=>{const p=P[i];if(!p)return;const [a,b]=parts(p);pimg.style.opacity=0;const im=new Image();im.onload=im.onerror=()=>{pimg.src=src(p);pimg.style.opacity=1};im.src=src(p);pname.textContent=a;pcat.textContent=b;
+  list.querySelectorAll('.ix.on').forEach(e=>e.classList.remove('on'));const el=list.querySelector(`[data-i="${i}"]`);if(el)el.classList.add('on')};
+const draw=()=>{
+  chips.innerHTML=Object.entries(CAT).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${v}<small>${k==='all'?P.length:P.filter(p=>p[3]===k).length}</small></button>`).join('');
+  const keys=Object.keys(NOTE).filter(k=>cur==='all'||k===cur);
+  let n=0;
+  list.innerHTML=keys.map(k=>{const items=P.map((p,i)=>[p,i]).filter(([p])=>p[3]===k);n+=items.length;return `<div class="grp"><div class="gh"><h3>${CAT[k]}</h3><span>${items.length} · ${NOTE[k]}</span></div>${items.map(([p,i])=>{const [a,b]=parts(p);return `<a class="ix" data-i="${i}" href="${href(p)}" target="_blank" rel="noopener"><img src="${src(p)}" alt="" loading="lazy" decoding="async"><b>${esc(a)}</b><span>${esc(b)} ↗</span></a>`}).join('')}</div>`}).join('');
+  count.textContent=n+' projects';
+  const first=list.querySelector('.ix');if(first)show(+first.dataset.i);
+};
+list.addEventListener('mouseover',e=>{const a=e.target.closest('.ix');if(a&&!a.classList.contains('on'))show(+a.dataset.i)});
+list.addEventListener('focusin',e=>{const a=e.target.closest('.ix');if(a)show(+a.dataset.i)});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;try{sessionStorage.setItem('bl-f',cur)}catch(e){}draw()});
+draw();
+}
+</script>
+</body>
+</html>
