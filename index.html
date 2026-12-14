@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -39,13 +39,13 @@
 /* VOICE: blunt, confident, studio-like. The mark and the work, no small talk.
    IDEA: a designer's spec sheet and contact sheet. The logo is the poster, the work is indexed like a print catalogue.
    PICTURE: the BLAISE EDITS logo across the first screen, then a bento grid of real covers and a live-preview project index.
-   COLOUR and TYPE: pure black, off-white ink, graphite panels, one vermilion signal; Space Mono, bold italic for display.
+   COLOUR and TYPE: pure black, off-white ink, graphite panels, one vermilion signal; Plus Jakarta Sans, bold italic for display.
    LAYOUT: logo hero with spec sheet, bento, filterable index with sticky preview, history table, about, giant contact line. */
 :root{color-scheme:dark;--bg:#000;--ink:#f2f2f4;--mute:#8b8d95;--soft:#16161b;--line:#26262d;--card:#0b0b0e;--acc:#ff5533}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Space Mono",ui-monospace,monospace;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Plus Jakarta Sans",sans-serif;overflow-x:clip}
 a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
@@ -115,7 +115,7 @@ nav a:hover{color:var(--ink)}
 /* index */
 #index{border-top:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.chip{min-height:42px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px/1 "Space Mono",monospace;cursor:pointer}
+.chip{min-height:42px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer}
 .chip small{color:var(--mute);margin-left:6px;font-weight:400}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip[aria-pressed=true] small{color:#555}
@@ -209,7 +209,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 .inquiry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:28px 0}
 .inquiry label{display:flex;flex-direction:column;gap:7px;color:var(--mute);font-size:12px}
 .inquiry label.full{grid-column:1/-1}
-.inquiry input,.inquiry select,.inquiry textarea{width:100%;border:1px solid var(--line);border-radius:0;background:var(--soft);color:var(--ink);padding:12px 14px;font:14px/1.5 "Space Mono",monospace;outline:none}
+.inquiry input,.inquiry select,.inquiry textarea{width:100%;border:1px solid var(--line);border-radius:0;background:var(--soft);color:var(--ink);padding:12px 14px;font:14px/1.5 "Plus Jakarta Sans",sans-serif;outline:none}
 .inquiry input:focus,.inquiry select:focus,.inquiry textarea:focus{border-color:var(--acc);box-shadow:0 0 0 2px rgba(255,85,51,.16)}
 .inquiry textarea{min-height:128px;resize:vertical}
 .inquiry .btn{justify-content:center;border:0;cursor:pointer}
@@ -217,7 +217,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 .bento a:hover,.ix:hover{border-color:#4b4b55;transform:translateY(-3px)}
 .btn:hover,.chip:hover{transform:translateY(-2px)}
 .top .btn:hover{box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.backtop{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:rgba(22,22,27,.94);color:var(--ink);font:700 18px/1 "Space Mono",monospace;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+.backtop{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:rgba(22,22,27,.94);color:var(--ink);font:700 18px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
 .backtop.show{opacity:1;visibility:visible;transform:translateY(0)}
 .backtop:hover{border-color:var(--acc);color:var(--acc)}
 @media(max-width:460px){.inquiry{grid-template-columns:1fr}.inquiry label.full{grid-column:auto}.backtop{right:14px;bottom:14px}}
