@@ -9,9 +9,6 @@
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -36,21 +33,31 @@
 {"@context":"https://schema.org","@type":"Person","name":"Mbachu Blaise","alternateName":"Blaise Edits","jobTitle":"Graphic and UI/UX Designer","url":"https://www.blaisedits.site","image":"https://www.blaisedits.site/img/og-cover.jpg","address":{"@type":"PostalAddress","addressLocality":"Abuja","addressCountry":"Nigeria"},"sameAs":["https://www.behance.net/blaisedits","https://linkedin.com/in/blaise-mbachu-749295223","https://instagram.com/blaise_edits"]}
 </script>
 <style>
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-Thin.ttf") format("truetype");font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-ThinItalic.ttf") format("truetype");font-weight:100;font-style:italic;font-display:swap}
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-LightItalic.ttf") format("truetype");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-RegularItalic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-Black.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Px Grotesk Pan";src:url("fonts/PxGroteskPan-BlackItalic.ttf") format("truetype");font-weight:900;font-style:italic;font-display:swap}
 /* VOICE: blunt, confident, studio-like. The mark and the work, no small talk.
    IDEA: a designer's spec sheet and contact sheet. The logo is the poster, the work is indexed like a print catalogue.
    PICTURE: the BLAISE EDITS logo across the first screen, then a bento grid of real covers and a live-preview project index.
-   COLOUR and TYPE: pure black, off-white ink, graphite panels, one vermilion signal; Plus Jakarta Sans, bold italic for display.
+   COLOUR and TYPE: pure black, off-white ink, graphite panels, one vermilion signal; Px Grotesk Pan, bold for display.
    LAYOUT: logo hero with spec sheet, bento, filterable index with sticky preview, history table, about, giant contact line. */
 :root{color-scheme:dark;--bg:#000;--ink:#f2f2f4;--mute:#8b8d95;--soft:#16161b;--line:#26262d;--card:#0b0b0e;--acc:#ff5533}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Plus Jakarta Sans",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Px Grotesk Pan",sans-serif;overflow-x:clip}
 a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
 .band{padding:clamp(64px,9vw,128px) 0}
-h1,h2,h3,.big{font-weight:700;font-style:italic;letter-spacing:-.03em;margin:0}
+h1,h2,h3,.big{font-weight:700;font-style:normal;letter-spacing:-.03em;margin:0}
 h2{font-size:clamp(28px,4vw,44px);line-height:1.05}
 .lbl{color:var(--mute);font-size:13px}
 .lbl::before{content:"";display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:10px;vertical-align:1px}
@@ -80,7 +87,7 @@ nav a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.hrow{animation:none}}
 .hero h1{font-size:clamp(30px,5.2vw,68px);line-height:1.08;max-width:1100px;margin:18px 0 clamp(32px,5vw,56px);text-wrap:balance}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.hero h1 em{color:var(--acc);font-style:italic}
+.hero h1 em{color:var(--acc);font-style:normal}
 .hgrid p{color:var(--mute);margin:0 0 26px;max-width:560px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;text-decoration:none;transition:border-color .2s,background .2s}
@@ -108,14 +115,14 @@ nav a:hover{color:var(--ink)}
 .bento img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .bento a:hover img{transform:scale(1.04)}
 .bento .cap{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88));display:flex;justify-content:space-between;gap:12px;align-items:end}
-.bento b{font-style:italic;font-size:16px;line-height:1.25}
+.bento b{font-style:normal;font-size:16px;line-height:1.25}
 .bento small{display:block;color:#c2c3c9;font-size:12px}
 .bento i{font-style:normal;color:var(--acc);font-weight:700;flex:none}
 
 /* index */
 #index{border-top:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.chip{min-height:42px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.chip{min-height:42px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px/1 "Px Grotesk Pan",sans-serif;cursor:pointer}
 .chip small{color:var(--mute);margin-left:6px;font-weight:400}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip[aria-pressed=true] small{color:#555}
@@ -138,10 +145,10 @@ nav a:hover{color:var(--ink)}
 /* history */
 .hist{border-top:1px solid var(--ink);margin-top:28px}
 .job{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.6fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
-.job b{font-style:italic}
+.job b{font-style:normal}
 .job span{color:var(--mute)}
 .job p{margin:0;color:var(--mute);font-size:14px}
-.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);font-weight:700;font-style:italic}
+.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);font-weight:700;font-style:normal}
 .more summary::-webkit-details-marker{display:none}
 .more summary em{color:var(--mute);font-style:normal;font-weight:400;font-size:13px}
 .more summary i{margin-left:auto;font-style:normal;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;transition:transform .3s,border-color .2s}
@@ -162,7 +169,7 @@ nav a:hover{color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
 .stats div{padding:16px;border-right:1px solid var(--line)}
 .stats div:last-child{border:0}
-.stats b{display:block;font-size:clamp(22px,2.6vw,30px);font-style:italic;line-height:1.1}
+.stats b{display:block;font-size:clamp(22px,2.6vw,30px);font-style:normal;line-height:1.1}
 .stats span{font-size:12px;color:var(--mute)}
 
 /* contact */
@@ -209,7 +216,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 .inquiry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:28px 0}
 .inquiry label{display:flex;flex-direction:column;gap:7px;color:var(--mute);font-size:12px}
 .inquiry label.full{grid-column:1/-1}
-.inquiry input,.inquiry select,.inquiry textarea{width:100%;border:1px solid var(--line);border-radius:0;background:var(--soft);color:var(--ink);padding:12px 14px;font:14px/1.5 "Plus Jakarta Sans",sans-serif;outline:none}
+.inquiry input,.inquiry select,.inquiry textarea{width:100%;border:1px solid var(--line);border-radius:0;background:var(--soft);color:var(--ink);padding:12px 14px;font:14px/1.5 "Px Grotesk Pan",sans-serif;outline:none}
 .inquiry input:focus,.inquiry select:focus,.inquiry textarea:focus{border-color:var(--acc);box-shadow:0 0 0 2px rgba(255,85,51,.16)}
 .inquiry textarea{min-height:128px;resize:vertical}
 .inquiry .btn{justify-content:center;border:0;cursor:pointer}
@@ -217,7 +224,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 .bento a:hover,.ix:hover{border-color:#4b4b55;transform:translateY(-3px)}
 .btn:hover,.chip:hover{transform:translateY(-2px)}
 .top .btn:hover{box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.backtop{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:rgba(22,22,27,.94);color:var(--ink);font:700 18px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+.backtop{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:rgba(22,22,27,.94);color:var(--ink);font:700 18px/1 "Px Grotesk Pan",sans-serif;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
 .backtop.show{opacity:1;visibility:visible;transform:translateY(0)}
 .backtop:hover{border-color:var(--acc);color:var(--acc)}
 @media(max-width:460px){.inquiry{grid-template-columns:1fr}.inquiry label.full{grid-column:auto}.backtop{right:14px;bottom:14px}}
