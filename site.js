@@ -14,8 +14,10 @@ if(hello){
   const s=[...hello.querySelectorAll('span')];let i=0;
   const fit=()=>{hello.style.width=Math.ceil(s[i].getBoundingClientRect().width)+3+'px'};
   (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{
-    s.forEach(x=>x.classList.remove('off'));s[i].classList.replace('on','off');i=(i+1)%s.length;s[i].classList.add('on');fit()},2600);
+  const next=()=>{
+    s.forEach(x=>x.classList.remove('off'));s[i].classList.replace('on','off');i=(i+1)%s.length;s[i].classList.add('on');fit()};
+  /* first change comes quickly so visitors see that it rotates, then the normal pace */
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>{next();setInterval(next,2600)},700);
 }
 /* show more / less */
 document.querySelectorAll('[data-toggle]').forEach(b=>{const t=$(b.getAttribute('aria-controls')),l=b.querySelector('span'),more=l.textContent;
